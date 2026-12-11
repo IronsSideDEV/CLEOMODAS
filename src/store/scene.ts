@@ -601,6 +601,8 @@ export class StoreScene {
   private stripTex!: THREE.Texture;
   private ledMat = new THREE.MeshBasicMaterial({ color: 0xffdfa6 });
   private mqs: Mq[] = [];
+  /** promessas dos modelos 3D (manequins e araras de cenário): a abertura espera por elas, mas só por pouco tempo */
+  private modelLoads: Promise<unknown>[] = [];
   private textures: THREE.Texture[] = [];
   private seqs: FrameSequence[] = [];
   private bannerShadowTex = (() => {
@@ -674,13 +676,20 @@ export class StoreScene {
     this.placeCamera();
     gsap.ticker.add(this.tick);
 
-    // carrega tudo (poucos KB por frame) e começa quando os manequins estiverem prontos
-    this.seqs.forEach((s, i) => s.loadAll(i < 48 ? 3 : 5));
-    const mqLoad = Promise.all(this.mqs.map((m) => m.seq?.loadAll(1)));
+    // abertura rápida: espera só o essencial (modelos 3D + 1º frame dos manequins que ainda são imagem + fontes).
+    // O resto (outros ângulos, roupas das araras) baixa em segundo plano, depois que a loja já abriu.
+    const hasModel = (id: string) => !!MODEL_URL[id];
+    const essential = Promise.all([
+      ...this.modelLoads,
+      ...this.mqs.map((m) => m.seq?.load(0, 0)),
+    ]);
     const fonts = document.fonts?.ready ?? Promise.resolve();
-    Promise.race([Promise.all([mqLoad, fonts]), new Promise((r) => window.setTimeout(r, 6000))]).then(() => {
+    Promise.race([Promise.all([essential, fonts]), new Promise((r) => window.setTimeout(r, 3500))]).then(() => {
       if (this.disposed) return;
       this.start();
+      // manequins em imagem: todos os ângulos logo em seguida; os que já têm 3D só carregam o fallback, bem depois
+      this.mqs.forEach((m) => m.seq?.loadAll(hasModel(m.id) ? 9 : 1));
+      this.seqs.forEach((s, i) => s.loadAll(i < 48 ? 3 : 5));
     });
   }
 
@@ -1169,9 +1178,10 @@ export class StoreScene {
     if (!url) return;
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
-    loader.load(
+    this.modelLoads.push(new Promise((done) => loader.load(
       url,
       (gltf) => {
+        done(null);
         if (this.disposed) return;
         const base = gltf.scene;
         base.updateMatrixWorld(true);
@@ -1220,8 +1230,8 @@ export class StoreScene {
         place(1);
       },
       undefined,
-      () => console.warn("[loja] não foi possível carregar a arara de cenário"),
-    );
+      () => { done(null); console.warn("[loja] não foi possível carregar a arara de cenário"); },
+    )));
   }
 
   private loadModels() {
@@ -1230,9 +1240,10 @@ export class StoreScene {
     for (const m of this.mqs) {
       const url = MODEL_URL[m.id];
       if (!url) continue;
-      loader.load(
+      this.modelLoads.push(new Promise((done) => loader.load(
         url,
         (gltf) => {
+          done(null);
           if (this.disposed) return;
           const root = gltf.scene;
           root.rotation.y = MODEL_FACING[m.id] ?? 0;
@@ -1267,8 +1278,8 @@ export class StoreScene {
           m.blob.scale.setScalar(0.8);
         },
         undefined,
-        () => console.warn(`[loja] não foi possível carregar o modelo 3D de ${m.id}; usando a imagem`),
-      );
+        () => { done(null); console.warn(`[loja] não foi possível carregar o modelo 3D de ${m.id}; usando a imagem`); },
+      )));
     }
   }
 
