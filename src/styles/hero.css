@@ -1,0 +1,157 @@
+.hero {
+  position: relative;
+  min-height: max(680px, 100svh);
+  padding-top: var(--header-h);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::after { /* funde a base do hero com o resto do site */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14%; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0), rgba(10, 10, 11, .85));
+}
+
+/* ---------- arte de fundo: coluna de luz champagne + arcos */
+.hero__art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero__beam {
+  position: absolute; top: 0; bottom: 8%; left: 58%; width: clamp(90px, 13vw, 190px);
+  background: linear-gradient(90deg, transparent, rgba(241, 226, 189, .13) 30%, rgba(241, 226, 189, .26) 50%, rgba(241, 226, 189, .13) 70%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent);
+  filter: blur(6px);
+}
+.hero__glow {
+  position: absolute; left: 36%; right: -10%; top: 10%; bottom: -10%;
+  background: radial-gradient(ellipse 52% 46% at 52% 52%, rgba(212, 181, 122, .2), rgba(212, 181, 122, .06) 50%, transparent 72%);
+}
+.hero__arc { position: absolute; right: 0; top: 0; width: 100%; height: 100%; }
+
+.hero__inner {
+  position: relative;
+  min-height: calc(max(680px, 100svh) - var(--header-h));
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  padding-block: clamp(1.5rem, 4vh, 3rem) clamp(4rem, 9vh, 5.5rem);
+  --bleed: calc((100vw - min(100vw - 2 * var(--gutter), var(--max))) / 2);
+}
+
+/* painel de vidro escuro, sangrando até a borda da tela como na referência */
+.hero__copy { position: relative; isolation: isolate; display: grid; gap: 1.35rem; justify-items: start; max-width: 34rem; z-index: 2; padding-block: 1.2rem; }
+.hero__glass {
+  position: absolute; z-index: -1; top: -1.6rem; bottom: -1.8rem; left: calc(var(--bleed) * -1); right: -2.4rem;
+  border-radius: 0 56px 92px 0 / 0 56px 92px 0; pointer-events: none;
+  background: linear-gradient(135deg, rgba(56, 56, 62, .55) 0%, rgba(18, 18, 20, .5) 46%, rgba(30, 30, 34, .56) 100%);
+  border: 1px solid rgba(212, 181, 122, .2); border-left: 0;
+  -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 0 40px 90px -34px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(241, 226, 189, .24), inset -1px 0 0 rgba(241, 226, 189, .12);
+}
+.hero__glass::after { /* reflexo diagonal sobre o vidro */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(112deg, rgba(241, 226, 189, .1) 0%, rgba(241, 226, 189, 0) 28%, rgba(255, 255, 255, 0) 70%, rgba(241, 226, 189, .07) 100%);
+}
+.hero__copy h1 {
+  font-size: clamp(2rem, 1.05rem + 2.55vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.hero__copy h1 em { font-weight: 400; padding-right: .08em; }
+.hero__lead { color: var(--texto-suave); max-width: 24rem; font-size: 1.05rem; line-height: 1.55; font-weight: 300; }
+.hero__rule { display: none; }
+.hero__cta { padding-inline: 1.7rem; font-size: .95rem; margin-top: .3rem; }
+.hero__cta svg { transition: transform .3s var(--ease-out); }
+.hero__cta:hover svg { transform: translateX(4px); }
+
+/* ---------- palco: vitrine com piso de vidro escuro */
+.hero__stage { position: relative; align-self: end; height: min(76svh, 700px); min-height: 420px; will-change: transform, opacity; }
+.hero__platform { position: absolute; left: 4%; right: 4%; bottom: 3%; height: 20%; }
+.hero__ring { position: absolute; inset: 0; border-radius: 50%; }
+.hero__ring--outer {
+  background: radial-gradient(ellipse at 50% 30%, rgba(40, 40, 44, .9) 0%, rgba(10, 10, 11, .85) 64%, transparent 100%);
+  border: 1px solid rgba(241, 226, 189, .55);
+  box-shadow: 0 0 40px -4px rgba(212, 181, 122, .5), inset 0 0 40px rgba(212, 181, 122, .12);
+}
+.hero__ring--inner { inset: 16% 8%; border: 1px solid rgba(241, 226, 189, .2); }
+.hero__floor { position: absolute; left: 4%; right: 4%; top: 55%; height: 130%; background: radial-gradient(ellipse at 50% 0%, rgba(212, 181, 122, .14), transparent 68%); }
+
+/* grupo compacto: os manequins se sobrepõem e têm profundidade (frente/fundo) */
+.hero__mannequins {
+  position: absolute; left: 0; right: 0; bottom: 9%; height: 82%;
+  display: flex; align-items: flex-end; justify-content: center;
+  touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.hero__mannequins.is-dragging { cursor: grabbing; }
+.mq {
+  height: calc(100% * var(--h) * var(--k, 1)); display: flex; align-items: flex-end; position: relative; flex: none;
+  z-index: var(--z, 1); margin-left: calc(var(--ov, 0) * 1%); bottom: calc(var(--lift, 0) * 1%);
+}
+.mq::before { /* contraluz champagne: separa o manequim escuro do fundo preto */
+  content: ""; position: absolute; left: -45%; right: -45%; top: 2%; bottom: -2%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(241, 226, 189, .2), rgba(212, 181, 122, .07) 55%, transparent 72%);
+}
+.mq__canvas {
+  height: 100%; width: auto; pointer-events: none;
+  /* os pés se dissolvem no palco e o piso de vidro reflete o manequim */
+  -webkit-mask-image: linear-gradient(180deg, #000 92%, transparent 99%); mask-image: linear-gradient(180deg, #000 92%, transparent 99%);
+}
+
+/* marca que aparece ao passar o mouse ou arrastar (não é clicável) */
+.mq__tag {
+  position: absolute; left: 50%; top: -2.9rem; transform: translate(-50%, 8px) scale(.96);
+  padding: .5rem 1rem; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ouro-1);
+  opacity: 0; transition: opacity .35s var(--ease-out), transform .45s var(--ease-expo); z-index: 3;
+}
+.mq:hover .mq__tag, .hero__mannequins.is-active .mq__tag { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.hero__mannequins.is-active .mq:nth-child(2) .mq__tag { transition-delay: .05s; }
+.hero__mannequins.is-active .mq:nth-child(3) .mq__tag { transition-delay: .1s; }
+.hero__mannequins.is-active .mq:nth-child(4) .mq__tag { transition-delay: .15s; }
+
+.hero__hint {
+  position: absolute; left: 0; right: 0; bottom: -.4rem; text-align: center; pointer-events: none;
+  font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--texto-mudo);
+  transition: opacity .4s;
+}
+.hero__hint-arrows { color: var(--ouro-2); letter-spacing: .5em; margin-right: .6em; animation: nudge 2.2s ease-in-out infinite; display: inline-block; }
+.hero.has-dragged .hero__hint { opacity: 0 !important; }
+@keyframes nudge { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+
+.hero__scroll {
+  position: absolute; left: 50%; bottom: 1rem; z-index: 3; width: 28px; height: 46px; margin-left: -14px; color: var(--ouro-1);
+}
+.hero__scroll svg { width: 100%; height: 100%; }
+.hero__wheel { animation: wheel 2s ease-in-out infinite; }
+@keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(6px); opacity: 0; } 100% { opacity: 0; } }
+
+/* ---------- abertura preta com a assinatura */
+.hero__intro {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, rgba(212, 181, 122, .12) 0%, transparent 55%), var(--bg);
+}
+.sig { width: min(78vw, 470px); height: auto; } /* sem filtros: filtro sobre máscara animada deixava o início travado */
+.hero__skip {
+  position: absolute; z-index: 6; right: var(--gutter); bottom: 1.4rem;
+  padding: .55rem 1rem; min-height: 40px;
+  background: rgba(255, 255, 255, .06); color: var(--texto);
+  border: 1px solid rgba(241, 226, 189, .35); border-radius: 999px;
+  font-size: .78rem; letter-spacing: .08em;
+}
+.hero__skip:hover { border-color: var(--ouro-1); color: var(--ouro-1); }
+
+@media (max-width: 860px) {
+  .hero__inner { grid-template-columns: 1fr; align-content: start; gap: 2.2rem; padding-block: 2.2rem 4.4rem; }
+  .hero__copy { max-width: 36rem; }
+  .hero__glass { right: -.7rem; left: calc(var(--gutter) * -1); border-radius: 0 40px 64px 0; }
+  .hero__copy h1 { font-size: clamp(2rem, 8.2vw, 3rem); }
+  .hero__stage { height: min(54svh, 470px); min-height: 340px; }
+  .hero__beam { left: 50%; transform: translateX(-50%); }
+  .hero__glow { left: 0; right: 0; }
+  .hero__mannequins { bottom: 11%; }
+  .mq { --k: .9; }
+  .mq__tag { top: -2.2rem; font-size: .62rem; padding: .38rem .75rem; }
+}
+@media (max-height: 640px) and (min-width: 861px) {
+  .hero__stage { height: 62svh; }
+}

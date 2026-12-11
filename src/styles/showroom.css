@@ -1,0 +1,129 @@
+.showroom { padding-block: clamp(4rem, 9vw, 7rem) clamp(3rem, 6vw, 5rem); position: relative; }
+.showroom__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 3rem; margin-bottom: 1.8rem; }
+.showroom__head .eyebrow { margin-bottom: 1.1rem; }
+.showroom__lead { color: var(--texto-suave); max-width: 34rem; margin-top: 1rem; }
+
+/* filtros (vidro) */
+.chips { display: inline-flex; gap: .2rem; padding: .3rem; border-radius: 999px; }
+.chips__btn {
+  background: none; border: 0; padding: .6rem 1.15rem; font-size: .82rem; font-weight: 500; letter-spacing: .06em;
+  color: var(--texto-suave); border-radius: 999px; min-height: 42px; transition: color .25s, background .3s var(--ease-out);
+}
+.chips__btn:hover { color: var(--texto); }
+.chips__btn.is-active { background: linear-gradient(135deg, rgba(212, 181, 122, .3), rgba(212, 181, 122, .08)); color: var(--ouro-1); font-weight: 600; box-shadow: inset 0 0 0 1px rgba(212, 181, 122, .5), 0 6px 16px -8px rgba(0, 0, 0, .7); }
+
+/* palco: loja com parede clara, barra de arara na parede, sombras orgânicas das peças e piso */
+.showroom__stage { position: relative; overflow: hidden; padding: 0; border-radius: calc(var(--radius) + 6px); }
+.showroom__stage.glass {
+  background:
+    radial-gradient(120% 90% at 22% 0%, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #efede7 0%, #e6e3dc 62%, #d9d5cc 100%);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(212, 181, 122, .35);
+}
+.rack {
+  position: relative; width: 100%;
+  height: clamp(470px, 72svh, 640px);
+  overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  outline-offset: -3px;
+}
+.rack.is-dragging { cursor: grabbing; }
+.rack::before { /* quina da parede: lado direito mais sombreado (profundidade de ambiente) */
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 34%; pointer-events: none;
+  background: linear-gradient(90deg, rgba(60, 54, 44, 0), rgba(60, 54, 44, .1));
+}
+.rack::after { /* piso + rodapé */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8%; pointer-events: none;
+  background: linear-gradient(180deg, #cdc8bd 0%, #b9b4a8 100%);
+  border-top: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 -6px 14px -6px rgba(60, 54, 44, .25);
+}
+/* luz de vitrine em cima da peça em foco */
+.rack__spot {
+  position: absolute; top: -8%; bottom: 0; width: min(60%, 640px); left: calc(var(--xf, 240px) - min(30%, 320px)); pointer-events: none;
+  background: radial-gradient(ellipse 50% 52% at 50% 40%, rgba(255, 255, 255, .75), rgba(255, 255, 255, .2) 55%, transparent 74%);
+}
+/* placa na parede (como o logo da loja do vídeo) */
+.rack__sign { position: absolute; left: clamp(1.2rem, 3.4vw, 3rem); top: clamp(1rem, 3.2vw, 2.2rem); display: grid; gap: .1rem; pointer-events: none; color: #1c1c1f; }
+.rack__sign small { font-size: .6rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(28, 28, 31, .55); }
+.rack__sign b { font-size: clamp(1.25rem, .9rem + 1.4vw, 2.1rem); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1; }
+/* barra de metal escuro presa na parede, com sombra projetada */
+.rack__rail {
+  position: absolute; left: 0; top: 0; width: 100%; height: 6px; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, #55555b 0%, #1b1b1e 55%, #0c0c0e 100%);
+  box-shadow: 0 12px 16px -6px rgba(50, 44, 36, .38), 0 22px 28px -10px rgba(50, 44, 36, .22);
+}
+.rack__rail::before, .rack__rail::after { /* suportes de parede */
+  content: ""; position: absolute; top: -9px; width: 14px; height: 24px; border-radius: 3px;
+  background: linear-gradient(90deg, #3a3a3f, #17171a); box-shadow: 4px 6px 8px -2px rgba(50, 44, 36, .35);
+}
+.rack__rail::before { left: 6%; }
+.rack__rail::after { right: 6%; }
+.rk { position: absolute; left: 0; top: 0; transform-origin: 50% 0; will-change: transform, opacity; contain: layout style; }
+/* sombra suave da peça na parede (para a direita e para baixo, como a luz de cima à esquerda) */
+.rk__sway { position: absolute; inset: 0; transform-origin: 50% 3%; filter: drop-shadow(22px 20px 14px rgba(58, 50, 40, .3)); }
+.rk__thumb, .rk__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.rk__canvas { opacity: 0; }
+
+/* marca flutuante (aparece ao passar o mouse / arrastar) */
+.rack__tag {
+  position: absolute; left: 0; top: 0; z-index: 320; pointer-events: none;
+  padding: .55rem 1.2rem; border-radius: 999px; white-space: nowrap;
+  font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro-1);
+  opacity: 0; transition: opacity .35s var(--ease-out);
+}
+.rack.is-active .rack__tag { opacity: 1; }
+.rack__tag-text { display: inline-block; animation: tag-in .55s var(--ease-expo) both; }
+@keyframes tag-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* painel: ficha da marca em vidro */
+.panel {
+  position: absolute; z-index: 400; right: clamp(.9rem, 2.4vw, 2rem); top: 50%; transform: translateY(-50%);
+  width: min(30%, 330px);
+  display: flex; flex-direction: column; gap: .7rem;
+  padding: clamp(1.1rem, 2vw, 1.7rem);
+  background: linear-gradient(160deg, rgba(36, 36, 40, .92), rgba(12, 12, 14, .92));
+  border: 1px solid rgba(212, 181, 122, .35); border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+  box-shadow: 0 30px 60px -24px rgba(30, 26, 20, .7), inset 0 1px 0 rgba(241, 226, 189, .22);
+}
+.panel__top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.panel__label { font-size: .66rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--texto-mudo); }
+.panel__count { font-size: .78rem; color: var(--texto-mudo); font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.panel__count b { color: var(--texto); font-weight: 600; }
+.panel__brand {
+  font-size: clamp(1.7rem, 1rem + 1.8vw, 2.6rem); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1.05;
+  overflow-wrap: anywhere; animation: brand-in .7s var(--ease-expo) both;
+}
+@keyframes brand-in {
+  from { opacity: 0; transform: translateY(14px); clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); }
+}
+.panel__cat { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--ouro-2); }
+.panel__bar { height: 2px; background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden; margin-block: .35rem; }
+.panel__bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,.5), var(--ouro-1)); transition: width .7s var(--ease-expo); }
+.panel__hint { font-size: .82rem; color: var(--texto-suave); line-height: 1.45; }
+.panel__hint span { color: var(--ouro-2); letter-spacing: .3em; margin-right: .35em; }
+.panel__cta { margin-top: .4rem; min-height: 44px; padding-inline: 1.2rem; font-size: .85rem; }
+
+/* índice (HTML real, não clicável) */
+.index { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.index__col { padding: 1.3rem 1.5rem; border-radius: var(--radius); }
+.index__col h3 { font-size: .7rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--ouro-2); margin-bottom: .8rem; }
+.index__col li { padding: .45rem 0; border-bottom: 1px solid rgba(255, 255, 255, .08); color: var(--texto-suave); font-size: 1rem; transition: color .3s, padding .35s var(--ease-out); }
+.index__col li:last-child { border-bottom: 0; }
+.index__col li.is-active { color: var(--ouro-1); padding-left: .5rem; }
+
+@media (max-width: 820px) {
+  .rack { height: clamp(520px, 78svh, 680px); }
+  .panel {
+    top: auto; bottom: .8rem; left: .8rem; right: .8rem; width: auto; transform: none;
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem 1rem; padding: .9rem 1.1rem;
+  }
+  .panel__top { order: 0; width: 100%; }
+  .panel__brand { font-size: 1.5rem; order: 1; }
+  .panel__cat { order: 2; }
+  .panel__bar, .panel__hint { display: none; }
+  .panel__cta { order: 3; width: 100%; margin-top: .3rem; }
+  .rack__tag { display: none; }
+  .chips { width: 100%; justify-content: space-between; }
+  .chips__btn { flex: 1; padding-inline: .3rem; }
+}

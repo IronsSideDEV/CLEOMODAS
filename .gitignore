@@ -1,0 +1,12 @@
+node_modules
+dist
+*.log
+.DS_Store
+.env
+.env.*
+.wrangler
+package-lock.json
+.vscode/*
+!.vscode/extensions.json
+# modelos 3D pesados da Tripo (só os otimizados em src/assets/models vão para o site)
+modelos-originais/*.glb

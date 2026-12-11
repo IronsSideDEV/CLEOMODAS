@@ -1,0 +1,55 @@
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header-h);
+  /* integrado ao cenário: vidro escuro quase invisível, só uma linha de luz champagne embaixo */
+  background: transparent;
+  transition: background .5s var(--ease-out), -webkit-backdrop-filter .5s, backdrop-filter .5s, transform .8s var(--ease-expo), opacity .8s var(--ease-expo);
+  transform: translateY(-100%); opacity: 0;
+}
+.header.is-scrolled { background: rgba(20, 20, 22, .92); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }
+.header::after { opacity: 0; transition: opacity .5s; content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(212, 181, 122, .35) 18%, rgba(212, 181, 122, .35) 82%, transparent); }
+.header.is-scrolled::after { opacity: 1; }
+.header.is-visible { transform: none; opacity: 1; }
+.header__bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.header__logo { display: block; height: 52px; padding: .28rem .95rem; border-radius: 999px; background: rgba(20, 20, 22, .9); box-shadow: 0 10px 26px -12px rgba(20, 20, 22, .6); }
+.header__logo img { height: 100%; width: auto; }
+
+/* hambúrguer circular com aro dourado (referência) */
+.header__toggle {
+  display: block; width: 46px; height: 46px; position: relative; flex: none; border-radius: 50%;
+  background: rgba(20, 20, 22, .9); border: 1px solid rgba(228, 207, 159, .55);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: border-color .3s, box-shadow .3s, background .3s;
+}
+.header__toggle:hover, .header__toggle[aria-expanded="true"] { border-color: var(--champagne); box-shadow: 0 0 22px -4px rgba(212, 181, 122, .5); }
+.header__burger, .header__burger::before, .header__burger::after {
+  content: ""; position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--champagne); transition: transform .3s var(--ease-out), opacity .2s;
+}
+.header__burger { top: 22px; left: 13px; right: 13px; }
+.header__burger::before { top: -6px; left: 0; right: 0; }
+.header__burger::after { top: 6px; left: 0; right: 0; }
+.header__toggle[aria-expanded="true"] .header__burger { background: transparent; }
+.header__toggle[aria-expanded="true"] .header__burger::before { transform: translateY(6px) rotate(45deg); }
+.header__toggle[aria-expanded="true"] .header__burger::after { transform: translateY(-6px) rotate(-45deg); }
+
+/* menu: painel de vidro escuro que desce do canto direito */
+.header__nav {
+  position: fixed; top: calc(var(--header-h) + 6px); right: var(--gutter); width: min(340px, calc(100vw - 2 * var(--gutter)));
+  display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding: 1.2rem 1.3rem 1.3rem;
+  background: linear-gradient(160deg, rgba(34, 34, 38, .98), rgba(12, 12, 14, .98)); border: 1px solid rgba(212, 181, 122, .3); border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(241, 226, 189, .2);
+  opacity: 0; visibility: hidden; transform: translateY(-10px) scale(.98); transform-origin: 100% 0;
+  transition: opacity .35s var(--ease-out), transform .5s var(--ease-expo), visibility 0s .5s;
+}
+.header__nav.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease-out), transform .5s var(--ease-expo); }
+.header__nav ul { display: flex; flex-direction: column; }
+.header__nav ul a {
+  display: flex; align-items: center; justify-content: space-between; text-decoration: none; padding: .85rem .2rem;
+  font-size: .78rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: #f3efe6;
+  border-bottom: 1px solid rgba(212, 181, 122, .16); transition: color .25s, padding .35s var(--ease-out);
+}
+.header__nav ul li:last-child a { border-bottom: 0; }
+.header__nav ul a:hover, .header__nav ul a.is-current { color: var(--champagne); padding-left: .55rem; }
+.header__nav ul a.is-current::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--champagne); box-shadow: 0 0 10px var(--champagne); }
+.header__cta { min-height: 44px; font-size: .86rem; background: #f3efe6; color: #141416; border-color: #f3efe6; }
+.header__cta:hover { background: #fff; }

@@ -1,0 +1,31 @@
+:root {
+  /* Identidade baseada na loja virtual de referência: parede branca quente, piso cinza claro, preto nas barras e no texto.
+     O dourado da logo vira só detalhe. */
+  --bg: #ecebe7;
+  --bg-2: #f6f5f2;
+  --ink: #141416;
+  --champagne: #e4cf9f; /* dourado claro, só sobre superfícies escuras */
+  --ouro-1: #c9a96a;
+  --ouro-2: #a9863f;
+  --ouro-3: #8a6c30;
+  --gold-grad: linear-gradient(100deg, #8f6f35, #c9a96a 50%, #8f6f35);
+  --texto: #141416;
+  --texto-suave: rgba(20, 20, 22, .7);
+  --texto-mudo: rgba(20, 20, 22, .5);
+  --linha: rgba(20, 20, 22, .14);
+
+  --glass-bg: rgba(255, 255, 255, .66);
+  --glass-border: rgba(20, 20, 22, .1);
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-shadow: 0 24px 60px -30px rgba(50, 44, 36, .45), inset 0 1px 0 rgba(255, 255, 255, .9);
+
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Avenir Next", system-ui, sans-serif;
+
+  --header-h: 72px;
+  --max: 1240px;
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --radius: 18px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

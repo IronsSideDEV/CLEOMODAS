@@ -1,0 +1,115 @@
+/* ---------- marcas (vidro líquido, estilo iOS) */
+.brands { padding-block: clamp(4rem, 9vw, 7rem); position: relative; isolation: isolate; overflow: clip; }
+.brands__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.brands__text { display: grid; gap: 1.3rem; justify-items: start; max-width: 34rem; }
+.brands__text .eyebrow { margin-bottom: .2rem; }
+.brands__text p:not(.eyebrow) { color: var(--texto-suave); }
+
+/* fundo colorido por trás do vidro: é ele que dá o efeito de refração */
+.brands__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+.brands__blob { position: absolute; border-radius: 50%; filter: blur(46px); opacity: .9; animation: blobFloat 18s ease-in-out infinite alternate; }
+.brands__blob--a { width: 34rem; height: 34rem; right: -6rem; top: -4rem; background: radial-gradient(circle at 35% 35%, #f2d99a, #d9b261 60%, transparent 72%); }
+.brands__blob--b { width: 26rem; height: 26rem; right: 22%; bottom: -8rem; background: radial-gradient(circle at 40% 40%, #34343a, #1b1b1f 62%, transparent 74%); opacity: .8; animation-delay: -6s; }
+.brands__blob--c { width: 22rem; height: 22rem; left: -5rem; bottom: 2rem; background: radial-gradient(circle at 50% 50%, #f0e2bf, #e0c993 55%, transparent 70%); opacity: .75; animation-delay: -11s; }
+@keyframes blobFloat { to { transform: translate3d(-3rem, 2rem, 0) scale(1.08); } }
+
+/* vidro líquido: desfoque + saturação, borda de luz, brilho especular */
+.lg, .lg-chip {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .16) 55%, rgba(255, 255, 255, .3));
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, .62);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), inset 0 -1.5px 0 rgba(255, 255, 255, .28), inset 0 0 22px rgba(255, 255, 255, .22),
+    0 22px 46px -24px rgba(40, 32, 16, .5), 0 2px 6px rgba(40, 32, 16, .08);
+}
+.lg::before, .lg-chip::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .7) 0%, rgba(255, 255, 255, 0) 38%), radial-gradient(120% 60% at 20% -10%, rgba(255, 255, 255, .55), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+.brands__panel { display: grid; gap: 1.6rem; padding: clamp(1.2rem, 2.4vw, 2rem); border-radius: 30px; }
+.brands__group { display: grid; gap: .9rem; }
+.brands__group-title { font-size: .72rem; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); opacity: .62; }
+.brands__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.2rem, 1fr)); gap: .6rem; }
+.brands__chip {
+  display: flex; align-items: center; justify-content: center; min-height: 54px; padding: .55rem 1rem; border-radius: 16px; text-align: center;
+  transition: transform .45s var(--ease-expo), box-shadow .4s, background .3s;
+}
+.brands__chip span { position: relative; font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.brands__chip img { position: relative; height: 30px; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.brands__chip.has-logo { padding: .45rem 1.1rem; }
+.brands__chip.has-badge { gap: .6rem; }
+.brands__chip.has-badge img { height: 34px; width: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7), 0 3px 8px rgba(40, 32, 16, .25); }
+.brands__chip:hover { transform: translateY(-3px) scale(1.03); box-shadow: inset 0 1.5px 0 #fff, inset 0 -1.5px 0 rgba(255, 255, 255, .3), 0 18px 34px -16px rgba(40, 32, 16, .55); }
+.brands__chip--more { background: linear-gradient(135deg, rgba(228, 207, 159, .75), rgba(228, 207, 159, .3)); border-color: rgba(255, 244, 214, .85); }
+@media (prefers-reduced-motion: reduce) { .brands__blob { animation: none; } }
+
+/* seção escura: preto + dourado champagne, vidro escuro (combina com a loja) */
+.brands {
+  background: radial-gradient(80% 60% at 88% 0%, rgba(190, 140, 70, .16), transparent 62%), radial-gradient(70% 60% at 0% 100%, rgba(120, 80, 30, .14), transparent 60%), #0c0907;
+  color: #f3e7d0; --ink: #f3e7d0; --texto: #f3e7d0; --texto-suave: rgba(243, 231, 208, .72); --linha: rgba(226, 188, 120, .25); --ouro-2: #e2bc78;
+}
+.brands__blob { opacity: .5; }
+.brands__blob--a { background: radial-gradient(circle at 35% 35%, rgba(232, 184, 104, .6), rgba(150, 96, 36, .3) 60%, transparent 72%); }
+.brands__blob--b { background: radial-gradient(circle at 40% 40%, rgba(130, 78, 24, .6), transparent 70%); opacity: .55; }
+.brands__blob--c { background: radial-gradient(circle at 50% 50%, rgba(240, 212, 156, .3), transparent 70%); opacity: .45; }
+.brands .lg, .brands .lg-chip {
+  background: linear-gradient(135deg, rgba(255, 236, 200, .1), rgba(255, 236, 200, .03) 55%, rgba(255, 236, 200, .07));
+  border: 1px solid rgba(226, 188, 120, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, .22), inset 0 -1px 0 rgba(255, 232, 180, .06), 0 22px 46px -24px rgba(0, 0, 0, .85);
+}
+.brands .lg::before, .brands .lg-chip::before { background: linear-gradient(160deg, rgba(255, 236, 200, .16), transparent 40%); mix-blend-mode: normal; }
+.brands__chip:hover { box-shadow: inset 0 1px 0 rgba(255, 232, 180, .4), 0 0 26px -6px rgba(255, 176, 84, .4), 0 18px 34px -16px rgba(0, 0, 0, .9); }
+.brands__chip--more { background: linear-gradient(135deg, rgba(226, 188, 120, .28), rgba(226, 188, 120, .1)); border-color: rgba(226, 188, 120, .5); }
+.brands .brands__chip.has-logo { background: linear-gradient(180deg, #f6ecd8, #eadcbf); border-color: rgba(226, 188, 120, .85); }
+.brands .brands__chip.has-logo::before { display: none; }
+.brands__chip.has-badge img { box-shadow: 0 0 0 1px rgba(226, 188, 120, .55); }
+.brands .btn { background: rgba(0, 0, 0, .55); color: #f6e3b4; box-shadow: inset 0 0 0 1px rgba(226, 188, 120, .6); }
+.brands .btn:hover { background: rgba(255, 226, 170, .12); box-shadow: inset 0 0 0 1px rgba(240, 206, 140, .9), 0 0 24px -6px rgba(255, 176, 84, .5); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .lg, .lg-chip { background: rgba(250, 248, 243, .92); } }
+
+/* ---------- sobre */
+.about { padding-block: clamp(4rem, 9vw, 7rem); }
+.about__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 7vw, 6rem); align-items: center; }
+.about__text { display: grid; gap: 1.1rem; max-width: 34rem; justify-items: start; }
+.about__text p:not(.eyebrow):not(.about__where) { color: var(--texto-suave); }
+.about__where { color: var(--texto) !important; font-weight: 600; padding-top: .9rem; border-top: 1px solid var(--linha); margin-top: .3rem; width: 100%; }
+.about__figure { margin: 0; }
+.about__figure > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--glass-border); }
+.about__mark { aspect-ratio: 4 / 3.4; display: grid; place-items: center; padding: 12%; background: #141416; border-color: #141416; }
+.about__mark img { width: 100%; max-width: 360px; height: auto; }
+
+/* ---------- contato */
+.contact { padding-block: clamp(4rem, 9vw, 7rem); position: relative; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 7vw, 6rem); align-items: start; }
+.contact .eyebrow { margin-bottom: 1.1rem; }
+.contact__lead { color: var(--texto-suave); margin: 1.1rem 0 1.8rem; max-width: 30rem; }
+.contact__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.contact__list { margin: 0; display: grid; gap: 0; padding: .6rem 1.6rem; }
+.contact__list > div { padding: 1.1rem 0; border-bottom: 1px solid var(--linha); display: grid; gap: .2rem; }
+.contact__list > div:last-child { border-bottom: 0; }
+.contact__list dt { font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ouro-2); }
+.contact__list dd { margin: 0; font-size: 1.05rem; }
+.contact__list address { font-style: normal; }
+.contact__list a { text-underline-offset: .25em; text-decoration-color: var(--ouro-2); }
+.contact__ig { display: inline-flex; align-items: center; gap: .45rem; }
+.contact__ig svg { width: 1.15em; height: 1.15em; }
+
+/* ---------- rodapé (escuro, para a logo dourada aparecer) */
+.footer { color: rgba(243, 239, 230, .72); padding-block: 3rem 1.6rem; font-size: .96rem; background: #141416; }
+.footer__grid { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 2rem 3rem; align-items: start; padding-bottom: 2rem; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.footer__logo { width: 120px; height: auto; }
+.footer__name { font-size: 1.15rem; font-weight: 700; color: #f3efe6; margin-bottom: .3rem; }
+.footer nav ul { display: grid; gap: .35rem; }
+.footer nav a { text-decoration: none; transition: color .25s; }
+.footer nav a:hover { color: var(--champagne); }
+.footer__copy { padding-top: 1.2rem; font-size: .85rem; color: rgba(243, 239, 230, .45); }
+
+@media (max-width: 820px) {
+  .brands__grid, .about__grid, .contact__grid { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__logo { width: 96px; }
+}
+@media (max-width: 520px) { .brands__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .brands__chip { min-height: 48px; padding-inline: .7rem; } .brands__chip span { font-size: .72rem; letter-spacing: .06em; white-space: normal; } }

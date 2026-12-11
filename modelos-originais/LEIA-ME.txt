@@ -1,0 +1,12 @@
+Coloque aqui os manequins 3D ORIGINAIS (.glb da Tripo), mesmo que tenham 30 MB.
+
+Nomes (obrigatório):
+  feminino.glb   -> mulher adulta
+  menino.glb     -> menino infantil
+  (masculino.glb e menina.glb já estão prontos; só coloque aqui se quiser refazer)
+
+Depois, na pasta do projeto, rode:
+  bun run models
+
+Os arquivos leves (~0,5 MB) vão para src/assets/models/ e o site passa a usá-los automaticamente.
+Esta pasta (modelos-originais) NÃO vai para o site, pode apagar os arquivos depois.
