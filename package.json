@@ -6,9 +6,9 @@
   "description": "Site institucional da Cleo Modas — showroom animado com sequências de frames e GSAP",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "build": "vite build",
     "preview": "vite preview --host",
-    "typecheck": "tsc -b --noEmit",
+    "typecheck": "tsc -b",
     "assets:meta": "python3 tools/make_meta.py",
     "models": "node tools/optimize-models.mjs"
   },
