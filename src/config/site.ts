@@ -15,6 +15,9 @@ export const site = {
   whatsappNumber: "5511915329749",
   whatsappGreeting: "Olá! Vi o site da Cleo Modas e gostaria de mais informações.",
 
+  /** Link do perfil da loja no Google Maps (o "compartilhar" do Google). Se estiver vazio, o botão usa a busca pelo endereço. */
+  mapsShareUrl: "https://share.google/LRLNbxlfiDHfjGcDK",
+
   /** Preencha quando tiver. Deixe vazio ("") para esconder do site. */
   instagramUser: "", // exemplo: "cleomodas" (sem @)
   /** Horário de funcionamento. Deixe lista vazia para exibir "consulte pelo WhatsApp". */
@@ -55,6 +58,12 @@ export const fullAddressLong = () => {
 
 export const mapsUrl = () =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddressLong())}`;
+
+/** Botão "Abrir no Google Maps": usa o link do perfil da loja, ou a busca pelo endereço */
+export const placeUrl = () => site.mapsShareUrl || mapsUrl();
+
+/** Rota no Waze até o endereço */
+export const wazeUrl = () => `https://waze.com/ul?q=${encodeURIComponent(fullAddressLong())}&navigate=yes`;
 
 export const whatsappUrl = (message: string = site.whatsappGreeting) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;

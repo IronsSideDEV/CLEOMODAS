@@ -7,7 +7,7 @@ const links = [
   { id: "inicio", label: "Loja" },
   { id: "marcas", label: "Marcas" },
   { id: "sobre", label: "Sobre" },
-  { id: "contato", label: "Contato" },
+  { id: "contato", label: "Como chegar" },
 ];
 
 export default function Header({ visible }: { visible: boolean }) {

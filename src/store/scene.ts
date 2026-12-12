@@ -63,6 +63,8 @@ export interface SceneOptions {
   onMode: (mode: Mode, wall: number) => void;
   onFocus: (wall: number, index: number, total: number, piece: PieceMeta | null) => void;
   onReady: () => void;
+  /** chamado na primeira vez que a pessoa arrasta para girar (usado para esconder o guia de gesto) */
+  onDrag?: () => void;
 }
 
 /**
@@ -601,6 +603,12 @@ export class StoreScene {
   private stripTex!: THREE.Texture;
   private ledMat = new THREE.MeshBasicMaterial({ color: 0xffdfa6 });
   private mqs: Mq[] = [];
+  // ---- desempenho adaptativo: só age em aparelho lento; em aparelho bom a qualidade fica 100%
+  private frameMs = 16;
+  private perfFrames = 0;
+  private perfLevel = 0;
+  private reflectSkip = false;
+  private frameNo = 0;
   /** promessas dos modelos 3D (manequins e araras de cenário): a abertura espera por elas, mas só por pouco tempo */
   private modelLoads: Promise<unknown>[] = [];
   private textures: THREE.Texture[] = [];
@@ -712,6 +720,12 @@ export class StoreScene {
     fu.tMarble.value = marble;
     fu.tiles.value = (HALF * 2) / 1.0; // peças de 1 m
     this.floor = floor;
+    // nível 1 de desempenho: o reflexo (já desfocado) é atualizado em quadros alternados — imperceptível
+    const reflect = floor.onBeforeRender.bind(floor);
+    floor.onBeforeRender = (r, s, c, g, m, gr) => {
+      if (this.reflectSkip && (this.frameNo & 1)) return;
+      reflect(r, s, c, g, m, gr);
+    };
     this.scene.add(floor);
 
     const ceilTex = toTex(ceilingCanvas(), 8);
@@ -1472,6 +1486,7 @@ export class StoreScene {
         try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
         el.classList.add("is-dragging");
         this.host.classList.add("has-dragged");
+        this.opts.onDrag?.();
         d.lastX = e.clientX;
       }
       const dx = e.clientX - d.lastX;
@@ -1561,6 +1576,19 @@ export class StoreScene {
   }
 
   // ================================================================ quadro a quadro
+  /** Mede o tempo dos quadros e, se o aparelho estiver sofrendo (< ~38 fps), reduz o custo em degraus. Nunca volta atrás (evita oscilar). */
+  private adaptPerf(deltaMs: number) {
+    if (!this.started || this.busy || deltaMs > 400) return; // ignora a abertura e picos (aba em segundo plano, etc.)
+    this.frameMs += (deltaMs - this.frameMs) * 0.08;
+    if (++this.perfFrames < 90 || this.perfLevel >= 3 || this.frameMs < 26) return;
+    this.perfFrames = 0;
+    this.perfLevel++;
+    if (this.perfLevel === 1) this.reflectSkip = true;
+    else if (this.perfLevel === 2) this.renderer.setPixelRatio(Math.min(this.renderer.getPixelRatio(), 1.5));
+    else this.renderer.setPixelRatio(Math.min(this.renderer.getPixelRatio(), 1.25));
+    if (this.perfLevel >= 2) this.resize();
+  }
+
   private resize() {
     const w = Math.max(this.host.clientWidth, 2);
     const h = Math.max(this.host.clientHeight, 2);
@@ -1617,6 +1645,8 @@ export class StoreScene {
     if (this.disposed || !this.visible) return;
     const dt = Math.min(deltaMs / 1000, 0.05);
     this.time += dt;
+    this.frameNo++;
+    this.adaptPerf(deltaMs);
     this.scene.updateMatrixWorld();
     this.placeCamera();
     this.scene.updateMatrixWorld();
